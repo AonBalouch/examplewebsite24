@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mr Aon — Marketing that hits different</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ── RESET & BASE ─────────────────────────────────── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #F5F0E8;
+    --ink:   #0D0D0D;
+    --pink:  #FF2D6B;
+    --yellow:#FFD600;
+    --mint:  #00E5A0;
+    --blue:  #3D3DFF;
+    --lilac: #C9B8FF;
+    --coral: #FF6B4A;
+    --r: 16px;
+    --ff-head: 'Syne', sans-serif;
+    --ff-body: 'Plus Jakarta Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* ── CUSTOM CURSOR ────────────────────────────────── */
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none; mix-blend-mode: multiply;
+    transition: transform .12s ease;
+  }
+  #cursor .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--pink); transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, background .2s;
+  }
+  #cursor .ring {
+    position: absolute; top: 0; left: 0;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid var(--ink);
+    transform: translate(-50%,-50%);
+    transition: width .35s ease, height .35s ease, border-color .2s, transform .1s;
+    animation: ringPulse 3s ease-in-out infinite;
+  }
+  @keyframes ringPulse { 0%,100%{opacity:.6} 50%{opacity:1} }
+  body:has(a:hover) #cursor .ring,
+  body:has(button:hover) #cursor .ring,
+  body:has(.card:hover) #cursor .ring {
+    width: 60px; height: 60px; border-color: var(--pink);
+  }
+
+  /* ── NOISE GRAIN OVERLAY ──────────────────────────── */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 9998;
+    pointer-events: none; opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* ── NAV ──────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 500; display: flex; align-items: center; gap: 6px;
+    background: rgba(13,13,13,.88); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 99px; padding: 8px 14px;
+    animation: slideDown .7s .2s both;
+  }
+  @keyframes slideDown { from{opacity:0;transform:translate(-50%,-20px)} to{opacity:1;transform:translate(-50%,0)} }
+  nav a {
+    font-family: var(--ff-head); font-size: .78rem; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase;
+    color: rgba(255,255,255,.65); text-decoration: none;
+    padding: 6px 14px; border-radius: 99px;
+    transition: background .2s, color .2s;
+  }
+  nav a:hover { background: var(--pink); color: #fff; }
+  .nav-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.15); }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh; display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 120px 6vw 80px;
+    position: relative; overflow: hidden;
+    align-items: center; gap: 40px;
+  }
+  .hero-bg-blob {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35;
+    pointer-events: none; animation: blobFloat 7s ease-in-out infinite;
+  }
+  .blob1 { width: 500px; height: 500px; background: var(--pink); top: -100px; left: -100px; }
+  .blob2 { width: 400px; height: 400px; background: var(--yellow); bottom: -60px; right: -80px; animation-delay: -3s; }
+  .blob3 { width: 300px; height: 300px; background: var(--mint); top: 40%; left: 40%; animation-delay: -1.5s; }
+  @keyframes blobFloat { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-20px) scale(1.05)} }
+
+  .hero-left { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--yellow); color: var(--ink);
+    font-family: var(--ff-head); font-weight: 700; font-size: .75rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 99px;
+    margin-bottom: 24px;
+    animation: fadeUp .6s .4s both;
+  }
+  .hero-badge span { font-size: 1rem; animation: waveHi 1.5s 1.5s ease-in-out infinite; display:inline-block; }
+  @keyframes waveHi { 0%,100%{transform:rotate(0)} 25%{transform:rotate(20deg)} 75%{transform:rotate(-10deg)} }
+
+  .hero-name {
+    font-family: var(--ff-head); font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 800; line-height: .95; letter-spacing: -.03em;
+    animation: fadeUp .6s .5s both;
+  }
+  .hero-name .line2 { display: block; color: var(--pink); position: relative; }
+  .hero-name .outline {
+    -webkit-text-stroke: 3px var(--ink); color: transparent;
+    display: inline-block;
+  }
+  .hero-desc {
+    margin-top: 24px; font-size: 1.05rem; line-height: 1.65;
+    color: rgba(13,13,13,.65); max-width: 460px;
+    animation: fadeUp .6s .65s both;
+  }
+  .hero-ctas {
+    display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap;
+    animation: fadeUp .6s .8s both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: #fff;
+    font-family: var(--ff-head); font-weight: 700; font-size: .9rem;
+    padding: 14px 28px; border-radius: 99px; text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: background .2s, color .2s, transform .15s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0; background: var(--pink);
+    transform: translateX(-101%); transition: transform .3s ease;
+    border-radius: 99px;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { color: #fff; transform: translateY(-2px); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--ink);
+    font-family: var(--ff-head); font-weight: 700; font-size: .9rem;
+    padding: 14px 28px; border-radius: 99px; text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: background .2s, color .2s, transform .15s;
+  }
+  .btn-outline:hover { background: var(--yellow); transform: translateY(-2px); }
+
+  /* Hero right — avatar + stickers */
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp .7s .6s both;
+  }
+  .avatar-wrap {
+    width: clamp(260px, 28vw, 380px);
+    height: clamp(300px, 34vw, 460px);
+    border-radius: 40% 60% 60% 40% / 50% 50% 60% 40%;
+    background: linear-gradient(135deg, var(--blue), var(--lilac));
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden; position: relative;
+    box-shadow: 8px 16px 60px rgba(61,61,255,.25);
+    animation: morphShape 8s ease-in-out infinite alternate;
+  }
+  @keyframes morphShape {
+    0%  { border-radius: 40% 60% 60% 40% / 50% 50% 60% 40%; }
+    50% { border-radius: 60% 40% 40% 60% / 40% 60% 40% 60%; }
+    100%{ border-radius: 50% 50% 60% 40% / 60% 40% 50% 50%; }
+  }
+  .avatar-placeholder {
+    font-size: 7rem; line-height: 1; padding-bottom: 16px;
+    filter: drop-shadow(0 -10px 30px rgba(0,0,0,.2));
+  }
+  /* Sticker elements */
+  .sticker {
+    position: absolute; pointer-events: none;
+    animation: stickerFloat 4s ease-in-out infinite;
+    filter: drop-shadow(2px 4px 8px rgba(0,0,0,.15));
+    user-select: none; font-size: 2rem;
+    background: #fff; border-radius: 12px; padding: 8px 12px;
+    border: 2px solid rgba(0,0,0,.08);
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--ff-head); font-weight: 700; font-size: .78rem;
+  }
+  .sticker.s1 { top: 5%; right: 5%; animation-delay: 0s; transform: rotate(6deg); }
+  .sticker.s2 { top: 50%; right: -5%; animation-delay: -1.5s; transform: rotate(-8deg); }
+  .sticker.s3 { bottom: 8%; left: -2%; animation-delay: -2.8s; transform: rotate(3deg); }
+  .sticker.s4 { top: 20%; left: -8%; animation-delay: -1s; transform: rotate(-5deg); }
+  @keyframes stickerFloat {
+    0%,100%{transform:translateY(0) rotate(var(--r,6deg))}
+    50%{transform:translateY(-10px) rotate(var(--r,6deg))}
+  }
+  .sticker.s1 { --r: 6deg; }
+  .sticker.s2 { --r: -8deg; }
+  .sticker.s3 { --r: 3deg; }
+  .sticker.s4 { --r: -5deg; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(13,13,13,.4); font-family: var(--ff-head); font-weight: 600;
+    animation: fadeUp .6s 1.2s both;
+  }
+  .scroll-line {
+    width: 1px; height: 48px; background: linear-gradient(to bottom, var(--ink), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{transform:scaleY(1);opacity:.4} 50%{transform:scaleY(.5);opacity:.8} }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── MARQUEE TICKER ───────────────────────────────── */
+  .ticker {
+    background: var(--ink); color: var(--yellow);
+    padding: 14px 0; overflow: hidden;
+    font-family: var(--ff-head); font-weight: 700;
+    font-size: 1rem; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .ticker-inner {
+    display: flex; gap: 0; width: max-content;
+    animation: tickerScroll 28s linear infinite;
+  }
+  .ticker-inner span { padding: 0 36px; white-space: nowrap; }
+  .ticker-inner .sep { color: var(--pink); font-size: 1.2rem; }
+  @keyframes tickerScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ── SECTION BASE ─────────────────────────────────── */
+  section { padding: 100px 6vw; position: relative; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--ff-head); font-size: .72rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 28px; height: 2px; background: var(--pink);
+  }
+  .section-title {
+    font-family: var(--ff-head); font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -.03em;
+  }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── ABOUT ────────────────────────────────────────── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+  .about-visual {
+    position: relative; display: flex; justify-content: center;
+  }
+  .about-card-main {
+    background: var(--ink); color: #fff; border-radius: 28px;
+    padding: 48px 40px; width: 100%; max-width: 380px;
+    position: relative; overflow: hidden;
+  }
+  .about-card-main::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: var(--pink); opacity: .25;
+  }
+  .about-card-main .emoji { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+  .about-card-main h3 {
+    font-family: var(--ff-head); font-size: 1.5rem; font-weight: 800;
+    line-height: 1.2; margin-bottom: 12px;
+  }
+  .about-card-main p {
+    font-size: .9rem; line-height: 1.7;
+    color: rgba(255,255,255,.65);
+  }
+  .about-float-badge {
+    position: absolute; background: var(--yellow);
+    border-radius: 16px; padding: 10px 18px;
+    font-family: var(--ff-head); font-weight: 800; font-size: .8rem;
+    color: var(--ink); transform: rotate(-6deg);
+    box-shadow: 4px 6px 20px rgba(0,0,0,.12);
+    animation: stickerFloat 3.5s ease-in-out infinite;
+  }
+  .about-float-badge.b1 { top: -20px; right: -10px; --r: -6deg; }
+  .about-float-badge.b2 { bottom: -15px; left: -10px; --r: 4deg; transform: rotate(4deg); animation-delay: -1.5s; }
+
+  .about-text .section-title { margin-bottom: 24px; }
+  .about-text p {
+    font-size: 1rem; line-height: 1.8; color: rgba(13,13,13,.7);
+    margin-bottom: 16px;
+  }
+  .fun-facts {
+    display: flex; flex-direction: column; gap: 12px; margin-top: 28px;
+  }
+  .fact {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(0,0,0,.04); border-radius: 12px;
+    padding: 12px 18px; font-size: .9rem; font-weight: 500;
+    transition: background .2s, transform .2s;
+  }
+  .fact:hover { background: var(--yellow); transform: translateX(6px); }
+  .fact .icon { font-size: 1.2rem; }
+
+  /* ── SKILLS ───────────────────────────────────────── */
+  #skills { background: var(--ink); color: #fff; overflow: hidden; }
+  #skills .section-label { color: var(--mint); }
+  #skills .section-label::before { background: var(--mint); }
+  .skills-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 64px; flex-wrap: wrap; }
+  .skills-header .section-title { color: #fff; }
+  .skills-sub { color: rgba(255,255,255,.45); font-size: .95rem; max-width: 340px; line-height: 1.65; }
+
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+  }
+  .skill-pill {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px; padding: 20px 20px 16px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: background .25s, border-color .25s, transform .2s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .skill-pill::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    height: 3px; width: 0; background: var(--accent, var(--mint));
+    transition: width .4s ease;
+  }
+  .skill-pill:hover { background: rgba(255,255,255,.1); border-color: var(--accent, var(--mint)); transform: translateY(-4px); }
+  .skill-pill:hover::before { width: 100%; }
+  .skill-pill .sk-icon { font-size: 1.8rem; }
+  .skill-pill .sk-name {
+    font-family: var(--ff-head); font-weight: 700; font-size: .88rem;
+    color: #fff; letter-spacing: .01em;
+  }
+  .skill-pill .sk-level {
+    height: 4px; background: rgba(255,255,255,.1);
+    border-radius: 99px; overflow: hidden;
+  }
+  .skill-pill .sk-fill {
+    height: 100%; border-radius: 99px;
+    background: var(--accent, var(--mint));
+    width: 0; transition: width 1.2s ease;
+  }
+
+  /* ── PROJECTS ─────────────────────────────────────── */
+  #projects { background: var(--cream); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; flex-wrap: wrap; }
+  .projects-header .see-all {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--ff-head); font-weight: 700; font-size: .85rem;
+    color: var(--ink); text-decoration: none;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 2px; transition: color .2s, border-color .2s;
+  }
+  .projects-header .see-all:hover { color: var(--pink); border-color: var(--pink); }
+  .projects-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .card {
+    border-radius: 24px; overflow: hidden; position: relative;
+    text-decoration: none; color: var(--ink);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+    display: block; cursor: none;
+  }
+  .card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 30px 80px rgba(0,0,0,.14); }
+  .card-inner {
+    padding: 36px 36px 32px;
+    display: flex; flex-direction: column;
+    gap: 16px; min-height: 280px;
+    position: relative;
+  }
+  .card.c1 .card-inner { background: #FF2D6B; color: #fff; }
+  .card.c2 .card-inner { background: #FFD600; }
+  .card.c3 .card-inner { background: #3D3DFF; color: #fff; }
+  .card.c4 .card-inner { background: #00E5A0; }
+  .card-emoji { font-size: 2.8rem; line-height: 1; }
+  .card-tag {
+    display: inline-flex; align-items: center;
+    font-family: var(--ff-head); font-size: .7rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    background: rgba(0,0,0,.1); border-radius: 99px;
+    padding: 5px 12px; width: fit-content;
+  }
+  .card.c1 .card-tag, .card.c3 .card-tag { background: rgba(255,255,255,.18); color: rgba(255,255,255,.9); }
+  .card-title {
+    font-family: var(--ff-head); font-weight: 800;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.15;
+    letter-spacing: -.02em; margin-top: auto;
+  }
+  .card-desc {
+    font-size: .88rem; line-height: 1.6;
+    opacity: .75; max-width: 380px;
+  }
+  .card-arrow {
+    position: absolute; top: 28px; right: 28px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(0,0,0,.1); display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: background .2s, transform .25s;
+  }
+  .card.c1 .card-arrow, .card.c3 .card-arrow { background: rgba(255,255,255,.18); color: #fff; }
+  .card:hover .card-arrow { background: rgba(0,0,0,.2); transform: translate(3px, -3px) rotate(-45deg); }
+  /* card decorative shape */
+  .card-bg-shape {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(0,0,0,.06); pointer-events: none;
+  }
+  .card.c1 .card-bg-shape, .card.c3 .card-bg-shape { background: rgba(255,255,255,.08); }
+
+  /* Wide card */
+  .card.wide { grid-column: span 2; }
+  .card.wide .card-inner { flex-direction: row; align-items: center; min-height: 180px; }
+  .card.wide .card-inner > div { flex: 1; }
+
+  /* ── TESTIMONIAL / STATS ──────────────────────────── */
+  #stats {
+    background: var(--lilac); padding: 80px 6vw;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; overflow: hidden;
+  }
+  .stat-box {
+    padding: 60px 40px; display: flex; flex-direction: column;
+    align-items: flex-start; gap: 8px;
+    background: var(--lilac);
+    border-right: 1px solid rgba(0,0,0,.1);
+    transition: background .2s;
+  }
+  .stat-box:last-child { border-right: none; }
+  .stat-box:hover { background: var(--yellow); }
+  .stat-num {
+    font-family: var(--ff-head); font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 800; letter-spacing: -.04em; line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label { font-size: .9rem; color: rgba(13,13,13,.6); font-weight: 500; }
+
+  /* ── CONTACT ──────────────────────────────────────── */
+  #contact { background: var(--ink); padding: 120px 6vw; text-align: center; position: relative; overflow: hidden; }
+  #contact .section-label { color: var(--yellow); justify-content: center; }
+  #contact .section-label::before { background: var(--yellow); }
+  .contact-title {
+    font-family: var(--ff-head); font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800; letter-spacing: -.04em; color: #fff;
+    margin: 16px auto 20px; max-width: 800px; line-height: 1;
+  }
+  .contact-title em { color: var(--yellow); font-style: normal; }
+  .contact-sub { color: rgba(255,255,255,.45); font-size: 1rem; max-width: 420px; margin: 0 auto 48px; line-height: 1.7; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.08); color: #fff;
+    border: 1px solid rgba(255,255,255,.12); border-radius: 99px;
+    padding: 14px 28px; text-decoration: none;
+    font-family: var(--ff-head); font-weight: 700; font-size: .9rem;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .contact-btn:hover { background: var(--pink); border-color: var(--pink); transform: translateY(-3px); }
+  .contact-btn.main { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .contact-btn.main:hover { background: #fff; border-color: #fff; color: var(--ink); }
+
+  /* decorative rings */
+  .ring-deco {
+    position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.06);
+    pointer-events: none; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ringExpand 6s ease-in-out infinite;
+  }
+  .ring-deco:nth-child(1) { width: 400px; height: 400px; animation-delay: 0s; }
+  .ring-deco:nth-child(2) { width: 600px; height: 600px; animation-delay: -2s; }
+  .ring-deco:nth-child(3) { width: 800px; height: 800px; animation-delay: -4s; }
+  @keyframes ringExpand { 0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(1)} 50%{opacity:.5;transform:translate(-50%,-50%) scale(1.04)} }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--ink); padding: 20px 6vw;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+    font-size: .78rem; color: rgba(255,255,255,.3);
+    font-family: var(--ff-head); font-weight: 500; flex-wrap: wrap; gap: 8px;
+  }
+  footer span { color: var(--pink); }
+
+  /* ── MOBILE ───────────────────────────────────────── */
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .card.wide { grid-column: span 1; }
+    .card.wide .card-inner { flex-direction: column; }
+    #stats { grid-template-columns: 1fr; }
+    .stat-box { border-right: none; border-bottom: 1px solid rgba(0,0,0,.1); }
+    nav { width: 92%; justify-content: space-around; }
+    .nav-dot { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"><div class="ring"></div><div class="dot"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#about">About</a>
+  <div class="nav-dot"></div>
+  <a href="#skills">Skills</a>
+  <div class="nav-dot"></div>
+  <a href="#projects">Work</a>
+  <div class="nav-dot"></div>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-blob blob1"></div>
+  <div class="hero-bg-blob blob2"></div>
+  <div class="hero-bg-blob blob3"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge"><span>👋</span> open to work (yes, fr)</div>
+    <h1 class="hero-name">
+      Mr<br/>
+      <span class="outline">Aon</span>
+      <span class="line2">Marketing.</span>
+    </h1>
+    <p class="hero-desc">
+      Marketing guy who actually gets it. Not just vibes —
+      strategy, storytelling, and campaigns that make people stop
+      mid-scroll and go <em>"wait, what?"</em>
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary"><span>✦ see the work</span></a>
+      <a href="#contact" class="btn-outline">say hello →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="avatar-wrap">
+      <div class="avatar-placeholder">🧑‍💻</div>
+    </div>
+
+    <div class="sticker s1" style="font-size:1.4rem;">✦ <span>NGL, pretty good</span></div>
+    <div class="sticker s2" style="font-size:1.2rem;">📊 <span>data guy</span></div>
+    <div class="sticker s3" style="font-size:1.2rem;">🔥 <span>no cap</span></div>
+    <div class="sticker s4" style="font-size:1.2rem;">💀 <span>slays daily</span></div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="ticker">
+    <span>Brand Strategy</span><span class="sep">✦</span>
+    <span>Content that hits</span><span class="sep">✦</span>
+    <span>Social Media</span><span class="sep">✦</span>
+    <span>vibes + metrics</span><span class="sep">✦</span>
+    <span>Growth Marketing</span><span class="sep">✦</span>
+    <span>SEO / Analytics</span><span class="sep">✦</span>
+    <span>words that sell</span><span class="sep">✦</span>
+    <span>Email that gets opened</span><span class="sep">✦</span>
+    <span>Brand Strategy</span><span class="sep">✦</span>
+    <span>Content that hits</span><span class="sep">✦</span>
+    <span>Social Media</span><span class="sep">✦</span>
+    <span>vibes + metrics</span><span class="sep">✦</span>
+    <span>Growth Marketing</span><span class="sep">✦</span>
+    <span>SEO / Analytics</span><span class="sep">✦</span>
+    <span>words that sell</span><span class="sep">✦</span>
+    <span>Email that gets opened</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card-main">
+        <span class="emoji">🎨</span>
+        <h3>Marketing that doesn't make you cringe</h3>
+        <p>Beautiful work that actually performs. Wild concept, right? I do both — no "pick one" energy here.</p>
+      </div>
+      <div class="about-float-badge b1">🔥 lowkey booked</div>
+      <div class="about-float-badge b2">📍 works globally</div>
+    </div>
+    <div class="about-text">
+      <div class="section-label reveal">About me</div>
+      <h2 class="section-title reveal reveal-delay-1">hey, it's<br/>Mr Aon.</h2>
+      <p class="reveal reveal-delay-2">
+        Marketing guy. Not the kind who spams "synergy" in every
+        deck — the kind who actually makes people care. I build brands
+        from the ground up and grow them like a main character arc.
+      </p>
+      <p class="reveal reveal-delay-2">
+        Strategy is my love language. Whether it's a product launch,
+        a rebrand, or a campaign that needs to go viral — I show up
+        with a plan, a playlist, and zero tolerance for boring.
+      </p>
+      <div class="fun-facts reveal reveal-delay-3">
+        <div class="fact"><span class="icon">🎓</span> Marketing & Communications grad (passed with the grind)</div>
+        <div class="fact"><span class="icon">📣</span> 12+ campaigns built from literal nothing</div>
+        <div class="fact"><span class="icon">📈</span> 300%+ avg engagement lift — not a typo</div>
+        <div class="fact"><span class="icon">🌍</span> Brands in 5+ countries trusted the vision</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-header">
+    <div>
+      <div class="section-label reveal">Skill set</div>
+      <h2 class="section-title reveal reveal-delay-1">what I'm<br/>built different at.</h2>
+    </div>
+    <p class="skills-sub reveal reveal-delay-2">
+      Creative brain. Numbers brain. Both at the same time.
+      It's giving Swiss Army knife but make it marketing.
+    </p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-pill reveal" style="--accent:#FF2D6B" data-level="92">
+      <div class="sk-icon">📱</div>
+      <div class="sk-name">Social Media</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal reveal-delay-1" style="--accent:#FFD600" data-level="88">
+      <div class="sk-icon">✍️</div>
+      <div class="sk-name">Copywriting</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal reveal-delay-2" style="--accent:#00E5A0" data-level="85">
+      <div class="sk-icon">🎯</div>
+      <div class="sk-name">Brand Strategy</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal reveal-delay-3" style="--accent:#C9B8FF" data-level="80">
+      <div class="sk-icon">📊</div>
+      <div class="sk-name">Analytics</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal" style="--accent:#FF6B4A" data-level="78">
+      <div class="sk-icon">📧</div>
+      <div class="sk-name">Email Marketing</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal reveal-delay-1" style="--accent:#3D3DFF" data-level="82">
+      <div class="sk-icon">🔍</div>
+      <div class="sk-name">SEO / SEM</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal reveal-delay-2" style="--accent:#FF2D6B" data-level="90">
+      <div class="sk-icon">🎬</div>
+      <div class="sk-name">Content Creation</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+    <div class="skill-pill reveal reveal-delay-3" style="--accent:#FFD600" data-level="75">
+      <div class="sk-icon">🚀</div>
+      <div class="sk-name">Growth Hacking</div>
+      <div class="sk-level"><div class="sk-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-label reveal">Selected work</div>
+      <h2 class="section-title reveal reveal-delay-1">stuff that<br/>actually shipped.</h2>
+    </div>
+    <a href="#contact" class="see-all reveal reveal-delay-2">see everything →</a>
+  </div>
+
+  <div class="projects-grid">
+    <a href="#" class="card c1 reveal" onclick="return false;">
+      <div class="card-inner">
+        <div class="card-emoji">📣</div>
+        <div class="card-tag">Brand Campaign</div>
+        <h3 class="card-title">Gave a Fashion Label its Villain Era</h3>
+        <p class="card-desc">Full rebrand + social rollout. Audience up 240% in 90 days. The CEO cried (happy tears).</p>
+        <div class="card-bg-shape"></div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <a href="#" class="card c2 reveal reveal-delay-1" onclick="return false;">
+      <div class="card-inner">
+        <div class="card-emoji">🚀</div>
+        <div class="card-tag">Product Launch</div>
+        <h3 class="card-title">App Launch That Ate — 50k Downloads</h3>
+        <p class="card-desc">Influencer + paid + organic combo that hit DAU targets in week one. No cap.</p>
+        <div class="card-bg-shape"></div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <a href="#" class="card c3 reveal reveal-delay-2" onclick="return false;">
+      <div class="card-inner">
+        <div class="card-emoji">📈</div>
+        <div class="card-tag">Growth Marketing</div>
+        <h3 class="card-title">Email Funnel Converting at 34% (lol what)</h3>
+        <p class="card-desc">Built a full welcome sequence for a DTC brand. LTV jumped 60%. Emails people actually open.</p>
+        <div class="card-bg-shape"></div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <a href="#" class="card c4 reveal reveal-delay-3" onclick="return false;">
+      <div class="card-inner">
+        <div class="card-emoji">🎥</div>
+        <div class="card-tag">Content Strategy</div>
+        <h3 class="card-title">TikTok Series That Went Feral — 12M Views</h3>
+        <p class="card-desc">10-part series conceived, scripted, produced. Platform said "go viral" and we said "bet".</p>
+        <div class="card-bg-shape"></div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-box reveal">
+    <div class="stat-num" data-count="12">0</div>
+    <div class="stat-label">campaigns built from zero, zero templates used</div>
+  </div>
+  <div class="stat-box reveal reveal-delay-1">
+    <div class="stat-num" data-count="300">0<span>%</span></div>
+    <div class="stat-label">average engagement growth (no, that's not a typo)</div>
+  </div>
+  <div class="stat-box reveal reveal-delay-2">
+    <div class="stat-num" data-count="5">0<span>+</span></div>
+    <div class="stat-label">countries where the work landed — globally eating</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ring-deco"></div>
+  <div class="ring-deco"></div>
+  <div class="ring-deco"></div>
+
+  <div class="section-label reveal" style="justify-content:center;">slide into the inbox</div>
+  <h2 class="contact-title reveal reveal-delay-1">
+    got a project?<br/><em>let's cook.</em>
+  </h2>
+  <p class="contact-sub reveal reveal-delay-2">
+    Big idea, tiny budget, no idea where to start — doesn't matter.
+    If it needs marketing that actually works, hit me up.
+    I don't ghost (unlike some brands I've fixed).
+  </p>
+  <div class="contact-links reveal reveal-delay-3">
+    <a href="mailto:hello@mraon.co" class="contact-btn main">✉️ drop an email</a>
+    <a href="https://linkedin.com" target="_blank" class="contact-btn">in LinkedIn</a>
+    <a href="https://instagram.com" target="_blank" class="contact-btn">📸 Instagram</a>
+    <a href="https://twitter.com" target="_blank" class="contact-btn">𝕏 Twitter</a>
+  </div>
+</section>
+
+<footer>
+  <span>Mr Aon</span> — Marketing Portfolio &copy; 2025
+  <span style="color:rgba(255,255,255,.25);font-size:.9rem;">Built by <span style="color:var(--yellow);">Aon Balouch</span> ✦</span>
+</footer>
+
+<script>
+  /* ── Cursor tracking ─────────────────────────── */
+  const cursor = document.getElementById('cursor');
+  const dot    = cursor.querySelector('.dot');
+  const ring   = cursor.querySelector('.ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    rx += (mx - rx) * .15;
+    ry += (my - ry) * .15;
+    dot.style.transform  = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animCursor);
+  })();
+
+  /* ── Scroll reveal ───────────────────────────── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // animate skill bars
+        const fill = e.target.querySelector('.sk-fill');
+        if (fill) {
+          const level = e.target.dataset.level || 80;
+          setTimeout(() => { fill.style.width = level + '%'; }, 300);
+        }
+        // animate stat counters
+        const num = e.target.querySelector('[data-count]');
+        if (num) animateCount(num);
+      }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* ── Count animation ─────────────────────────── */
+  function animateCount(el) {
+    const target = +el.dataset.count;
+    const suffix = el.querySelector('span') ? el.querySelector('span').outerHTML : '';
+    let current = 0;
+    const step = Math.ceil(target / 45);
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.innerHTML = current + suffix;
+      if (current >= target) clearInterval(interval);
+    }, 28);
+  }
+
+  /* ── Ticker duplicate check ──────────────────── */
+  // Already duplicated in HTML for seamless loop
+
+  /* ── Hover tilt on cards ─────────────────────── */
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width  - .5) * 12;
+      const y = ((e.clientY - rect.top)  / rect.height - .5) * -12;
+      card.style.transform = `translateY(-8px) scale(1.01) rotateX(${y}deg) rotateY(${x}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ── Parallax blobs ──────────────────────────── */
+  document.addEventListener('mousemove', e => {
+    const blobs = document.querySelectorAll('.hero-bg-blob');
+    blobs.forEach((b, i) => {
+      const factor = (i + 1) * .008;
+      const dx = (e.clientX - window.innerWidth / 2)  * factor;
+      const dy = (e.clientY - window.innerHeight / 2) * factor;
+      b.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+  });
+
+  /* ── Mobile: disable custom cursor ──────────── */
+  if ('ontouchstart' in window) {
+    cursor.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+</script>
+</body>
+</html>
